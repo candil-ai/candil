@@ -1,0 +1,59 @@
+/* ── Candil colour ────────────────────────────────────────────────
+   Warm paper, teal-tinted ink, one ember accent. Colour is used sparingly:
+   the page is paper + ink, and ember appears only where light should. */
+:root{
+  /* Paper — warm neutral surfaces, lightest to deepest */
+  --paper-0:#FDFCFA;
+  --paper-1:#FAF8F4;
+  --paper-2:#F4F1EA;
+  --paper-3:#EAE5DA;
+  --paper-4:#DDD6C7;
+
+  /* Ink — near-black with a trace of teal, never pure grey */
+  --ink-1:#1B211F;
+  --ink-2:#3D4643;
+  --ink-3:#6A736F;
+  --ink-4:#98A09C;
+
+  /* Ember — the single accent. Warm light, not orange branding. */
+  --ember-50:#FBF1E7;
+  --ember-100:#F6DFC9;
+  --ember-200:#EEC49B;
+  --ember-400:#DC7A34;
+  --ember-500:#C25A1C;
+  --ember-600:#A24714;
+  --ember-700:#7C3510;
+
+  /* Night — deep teal-slate, for inverted panels only */
+  --night-1:#141D1B;
+  --night-2:#1E2A27;
+
+  /* Semantic: text */
+  --text-primary:var(--ink-1);
+  --text-secondary:var(--ink-2);
+  --text-muted:var(--ink-3);
+  --text-faint:var(--ink-4);
+  --text-accent:var(--ember-600);
+  --text-on-night:var(--paper-1);
+
+  /* Semantic: surface */
+  --surface-page:var(--paper-1);
+  --surface-raised:var(--paper-0);
+  --surface-sunk:var(--paper-2);
+  --surface-night:var(--night-1);
+  --surface-accent-wash:var(--ember-50);
+
+  /* Semantic: line */
+  --border-hairline:var(--paper-3);
+  --border-strong:var(--paper-4);
+  --border-ink:var(--ink-1);
+  --border-accent:var(--ember-200);
+
+  /* Semantic: light (the lamp motif, expressed as colour) */
+  --glow-core:rgba(220,122,52,.20);
+  --glow-mid:rgba(220,122,52,.09);
+  --glow-edge:rgba(220,122,52,0);
+
+  /* Focus */
+  --focus-ring:var(--ember-500);
+}

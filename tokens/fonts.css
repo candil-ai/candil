@@ -1,0 +1,10 @@
+/* Candil typefaces.
+   SUBSTITUTION NOTE: Candil has no licensed foundry fonts yet. Literata (editorial
+   serif, screen-optimised) and Archivo (neutral warm grotesk) are Google Fonts stand-ins
+   chosen to match the intended voice. Replace with licensed files when the brand buys them. */
+@import url("https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..600&family=Archivo:wght@400;500;600&display=swap");
+
+:root{
+  --font-serif: "Literata", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+}

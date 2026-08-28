@@ -1,0 +1,49 @@
+/* ── Candil typography ────────────────────────────────────────────
+   Literata carries the identity: the wordmark, headlines and pull lines.
+   Archivo handles small functional text — labels, buttons, captions.
+   Never the reverse. */
+:root{
+  --font-serif-display:var(--font-serif);
+  --font-sans-ui:var(--font-sans);
+
+  /* Scale — fluid at the top, fixed below */
+  --text-display-1:clamp(2.75rem,7.2vw,5.25rem); /* hero headline */
+  --text-display-2:clamp(2.25rem,4.6vw,3.5rem);
+  --text-h1:2.5rem;
+  --text-h2:1.875rem;
+  --text-h3:1.375rem;
+  --text-lead:clamp(1.0625rem,1.5vw,1.375rem);   /* hero support copy */
+  --text-body:1.0625rem;
+  --text-small:0.9375rem;
+  --text-caption:0.8125rem;
+  --text-label:0.75rem;
+
+  /* Weight */
+  --weight-light:300;
+  --weight-regular:400;
+  --weight-medium:500;
+  --weight-semibold:600;
+
+  /* Line height */
+  --leading-tight:1.04;
+  --leading-snug:1.2;
+  --leading-normal:1.45;
+  --leading-relaxed:1.62;
+
+  /* Tracking */
+  --tracking-display:-0.022em;
+  --tracking-heading:-0.014em;
+  --tracking-normal:0;
+  --tracking-label:0.14em;
+
+  /* Measure */
+  --measure-lead:34ch;
+  --measure-body:62ch;
+
+  /* Composite roles */
+  --type-wordmark:var(--weight-regular) 1.5rem/1 var(--font-serif);
+  --type-display:var(--weight-regular) var(--text-display-1)/var(--leading-tight) var(--font-serif);
+  --type-lead:var(--weight-regular) var(--text-lead)/var(--leading-normal) var(--font-serif);
+  --type-body:var(--weight-regular) var(--text-body)/var(--leading-relaxed) var(--font-sans);
+  --type-label:var(--weight-medium) var(--text-label)/1 var(--font-sans);
+}
