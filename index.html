@@ -14,14 +14,13 @@ a{color:var(--ink-1)}
 
 /* ── Page shell ── */
 .page{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
-.frame{position:relative;z-index:1;min-height:100vh;min-height:100svh;max-width:var(--content-max);margin:0 auto;padding:var(--space-10) var(--gutter-mobile);display:flex;flex-direction:column;gap:var(--space-16)}
-.frame main{flex:1;display:flex;align-items:center;padding:var(--space-16) 0}
+.frame{position:relative;z-index:1;min-height:100vh;min-height:100svh;max-width:var(--content-max);margin:0 auto;padding:var(--space-10) var(--gutter-mobile);display:flex;flex-direction:column;gap:var(--space-12);box-sizing:border-box}
 @media(min-width:900px){.frame{padding:var(--space-12) var(--gutter-desktop)}}
 
 /* ── Light field — the ambient ember glow, one per page ── */
 .light-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.light-field-glow{position:absolute;inset:-25%;opacity:.9;background:radial-gradient(55% 55% at 52% 44%,var(--glow-core) 0%,var(--glow-mid) 42%,var(--glow-edge) 100%);animation:breathe var(--duration-ambient) var(--ease-in-out) infinite}
-@keyframes breathe{0%,100%{opacity:.72;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+.light-field-glow{position:absolute;inset:-25%;opacity:.6;background:radial-gradient(55% 55% at 52% 44%,var(--glow-core) 0%,var(--glow-mid) 42%,var(--glow-edge) 100%);animation:breathe var(--duration-ambient) var(--ease-in-out) infinite}
+@keyframes breathe{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.72;transform:scale(1.05)}}
 
 /* ── Wordmark — the word IS the identity; ember dot over the dotless i ── */
 header{display:flex;align-items:center;justify-content:space-between}
@@ -30,12 +29,21 @@ header a{text-decoration:none}
 .wordmark-i{position:relative}
 .wordmark-dot{position:absolute;left:50%;top:0.055em;transform:translateX(-50%);width:3px;height:3px;border-radius:var(--radius-pill);background:var(--ember-500)}
 
-/* ── Hero ── */
-.hero{max-width:900px}
-.hero h1{margin:0;font:var(--type-display);letter-spacing:var(--tracking-display);color:var(--text-primary);text-wrap:balance}
-.lead{margin:var(--space-8) 0 0;max-width:30ch;font:var(--type-lead);color:var(--text-secondary);text-wrap:pretty}
+/* ── Hero — two columns from 960px, image right ── */
+.hero{flex:1;display:grid;grid-template-columns:1fr;gap:var(--space-10);align-content:center;padding:var(--space-10) 0}
+@media(min-width:960px){.hero{grid-template-columns:1.05fr .95fr;gap:var(--space-16);align-items:center}}
+.hero h1{margin:0;font-family:var(--font-serif);font-weight:var(--weight-regular);font-size:clamp(2.75rem,6vw,4.5rem);line-height:var(--leading-tight);letter-spacing:var(--tracking-display);color:var(--text-primary);text-wrap:balance}
+.lead{margin:var(--space-8) 0 0;max-width:32ch;font:var(--type-lead);color:var(--text-secondary);text-wrap:pretty}
 .cta-row{margin-top:var(--space-12);display:flex;align-items:center;gap:var(--space-6);flex-wrap:wrap}
 .cta-email{font:var(--type-body);font-size:var(--text-small);color:var(--text-muted)}
+.hero-model{margin-top:var(--space-10)}
+
+/* ── Image — transparent lamp floating on the paper, no frame ── */
+.shot{position:relative;width:100%;aspect-ratio:4/5;max-height:62svh}
+.shot img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;display:block}
+/* Halo — the flame is the page's light source; breathes on the same 9s cycle */
+.shot::before{content:"";position:absolute;inset:-50%;pointer-events:none;background:radial-gradient(20% 20% at 35% 44%,var(--glow-core) 0%,var(--glow-mid) 45%,var(--glow-edge) 100%),radial-gradient(34% 34% at 35% 44%,var(--glow-mid) 0%,var(--glow-edge) 100%);animation:halo var(--duration-ambient) var(--ease-in-out) infinite}
+@keyframes halo{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
 
 /* ── Button (primary, lg) — ink at rest, warms to ember on hover ── */
 .button{display:inline-flex;align-items:center;gap:var(--space-2);font:var(--type-label);font-size:15px;font-weight:var(--weight-medium);letter-spacing:0.01em;padding:15px 30px;border-radius:var(--radius-pill);border:var(--border-width) solid transparent;text-decoration:none;background:var(--ink-1);color:var(--paper-1);cursor:pointer;transition:background-color var(--duration-base) var(--ease-out),color var(--duration-base) var(--ease-out),transform var(--duration-fast) var(--ease-out)}
@@ -44,7 +52,6 @@ header a{text-decoration:none}
 
 /* ── Footer ── */
 footer{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-8);flex-wrap:wrap;padding-top:var(--space-8);border-top:1px solid var(--border-hairline)}
-.footer-model{display:flex;flex-direction:column;gap:var(--space-4)}
 .footer-note{margin:0;max-width:46ch;font-family:var(--font-sans);font-size:var(--text-caption);line-height:var(--leading-normal);color:var(--text-muted)}
 .footer-contact{font-family:var(--font-sans);font-size:var(--text-caption);color:var(--text-faint)}
 
@@ -64,6 +71,7 @@ footer{display:flex;align-items:flex-end;justify-content:space-between;gap:var(-
 @media(prefers-reduced-motion:reduce){
   .rise{animation:none}
   .light-field-glow{animation:none}
+  .shot::before{animation:none}
 }
 </style>
 </head>
@@ -74,27 +82,32 @@ footer{display:flex;align-items:flex-end;justify-content:space-between;gap:var(-
     <header class="rise" style="animation-delay:0ms">
       <a href="/" aria-label="Candil"><span class="wordmark">Cand<span class="wordmark-i"><span class="wordmark-dot" aria-hidden="true"></span>ı</span>l</span></a>
     </header>
-    <main class="rise" style="animation-delay:120ms">
-      <div class="hero">
-        <h1>Make your know-how available.</h1>
-        <p class="lead">Candil turns your knowledge, methods and judgment into a capability that can work for others — while you stay in control.</p>
-        <div class="cta-row">
+    <div class="hero">
+      <div>
+        <h1 class="rise" style="animation-delay:120ms">Make your know-how available.</h1>
+        <p class="lead rise" style="animation-delay:200ms">Candil turns your knowledge, methods and judgment into a capability that can work for others — while you stay in control.</p>
+        <div class="cta-row rise" style="animation-delay:280ms">
           <a class="button" href="mailto:hello@candil.ai">Get in touch</a>
           <span class="cta-email">hello@candil.ai</span>
         </div>
-      </div>
-    </main>
-    <footer class="rise" style="animation-delay:260ms">
-      <div class="footer-model">
-        <div class="flow-line">
-          <span>Know-how</span>
-          <span class="flow-sep" aria-hidden="true"></span>
-          <span>Capability</span>
-          <span class="flow-sep" aria-hidden="true"></span>
-          <span class="flow-last">Service</span>
+        <div class="hero-model rise" style="animation-delay:340ms">
+          <div class="flow-line">
+            <span>Know-how</span>
+            <span class="flow-sep" aria-hidden="true"></span>
+            <span>Capability</span>
+            <span class="flow-sep" aria-hidden="true"></span>
+            <span class="flow-last">Service</span>
+          </div>
         </div>
-        <p class="footer-note">Not another AI assistant. A way to make what you know how to do available to others.</p>
       </div>
+      <div class="rise" style="animation-delay:400ms">
+        <div class="shot">
+          <img src="assets/candil-lamp.webp" alt="A candil — a closed oil lamp holding a single small flame." width="1135" height="1386">
+        </div>
+      </div>
+    </div>
+    <footer class="rise" style="animation-delay:260ms">
+      <p class="footer-note">Not another AI assistant. A way to make what you know how to do available to others.</p>
       <span class="footer-contact">Curious about Candil? <a class="text-link" href="mailto:hello@candil.ai">Get in touch</a>.</span>
     </footer>
   </div>
